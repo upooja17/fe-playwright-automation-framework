@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartEnergy Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>SmartEnergy Portal</h2>
+        <input id="email" placeholder="Email" type="text" />
+        <input id="password" placeholder="Password" type="password" />
+        <button id="loginBtn">Login</button>
+        <p id="error" class="error"></p>
+    </div>
+
+    <script>
+        document.getElementById("loginBtn").onclick = function() {
+            const email = document.getElementById("email").value;
+            const pass  = document.getElementById("password").value;
+            const validLogins = {
+                "admin@smart.com": "password123",
+                "user2@smart.com": "password456"
+            };
+
+            if (validLogins[email] && validLogins[email] === pass) {
+                window.location.href = "dashboard.html";
+            } else {
+                document.getElementById("error").innerText = "Invalid Credentials";
+            }
+        }
+    </script>
+</body>
+</html>

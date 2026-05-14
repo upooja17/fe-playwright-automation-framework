@@ -1,0 +1,13 @@
+Device Log for DVC-5678
+======================
+
+Device ID: DVC-5678
+Device Name: Power Meter
+Status: Offline
+
+Log Entries:
+- 2026-02-09 17:12:44: Connection lost
+- 2026-02-09 16:45:21: Last power reading: 1250W
+- 2026-02-09 15:30:15: System check passed
+
+End of log.

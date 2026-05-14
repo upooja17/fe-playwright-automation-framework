@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Device Monitoring Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .sortable {
+            cursor: pointer;
+            user-select: none;
+        }
+        .sortable:hover {
+            text-decoration: underline;
+            background-color: #f0f0f0;
+        }
+        .sort-asc::after {
+            content: " ↑";
+        }
+        .sort-desc::after {
+            content: " ↓";
+        }
+    </style>
+</head>
+<body>
+<h2>Device Monitoring Dashboard</h2>
+
+<input type="text" id="search" placeholder="Search Device ID" />
+<select id="statusFilter">
+    <option value="">All Status</option>
+    <option value="Active">Active</option>
+    <option value="Offline">Offline</option>
+</select>
+
+<table id="deviceTable">
+    <thead>
+        <tr>
+            <th class="sortable" data-column="0">Device ID</th>
+            <th class="sortable" data-column="1">Device Name</th>
+            <th class="sortable" data-column="2">Status</th>
+            <th class="sortable" data-column="3">Last Health Check</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>DVC-1234</td>
+            <td>Thermostat Sensor</td>
+            <td>Active</td>
+            <td>2026-02-10 10:23:54</td>
+            <td><a href="device_logs/device_1234.pdf" download>Download Logs</a></td>
+        </tr>
+        <tr>
+            <td>DVC-5678</td>
+            <td>Power Meter</td>
+            <td>Offline</td>
+            <td>2026-02-09 17:12:44</td>
+            <td><a href="device_logs/device_5678.pdf" download>Download Logs</a></td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+const searchInput = document.getElementById("search");
+const statusFilter = document.getElementById("statusFilter");
+let currentSortColumn = null;
+let sortAscending = true;
+
+function filterTable() {
+    const searchValue = searchInput.value.toLowerCase();
+    const statusValue = statusFilter.value.toLowerCase();
+    const rows = document.querySelectorAll("#deviceTable tbody tr");
+
+    rows.forEach(row => {
+        const id = row.cells[0].innerText.toLowerCase();
+        const status = row.cells[2].innerText.toLowerCase();
+        const matchesSearch = id.includes(searchValue);
+        const matchesStatus = statusValue === "" || status === statusValue;
+        row.style.display = matchesSearch && matchesStatus ? "" : "none";
+    });
+}
+
+function sortTable(columnIndex) {
+    const rows = Array.from(document.querySelectorAll("#deviceTable tbody tr"));
+    const table = document.getElementById("deviceTable").tBodies[0];
+
+    if (currentSortColumn === columnIndex) {
+        sortAscending = !sortAscending;
+    } else {
+        sortAscending = true;
+        currentSortColumn = columnIndex;
+    }
+
+    rows.sort((a, b) => {
+        const aValue = a.cells[columnIndex].innerText.trim();
+        const bValue = b.cells[columnIndex].innerText.trim();
+        const aNum = parseFloat(aValue);
+        const bNum = parseFloat(bValue);
+        let comparison = 0;
+        if (!isNaN(aNum) && !isNaN(bNum)) {
+            comparison = aNum - bNum;
+        } else {
+            comparison = aValue.localeCompare(bValue);
+        }
+        return sortAscending ? comparison : -comparison;
+    });
+
+    rows.forEach(row => table.appendChild(row));
+
+    document.querySelectorAll("#deviceTable thead th").forEach((th, idx) => {
+        th.classList.remove("sort-asc", "sort-desc");
+        if (idx === currentSortColumn) {
+            th.classList.add(sortAscending ? "sort-asc" : "sort-desc");
+        }
+    });
+}
+
+document.querySelectorAll("#deviceTable thead th.sortable").forEach(header => {
+    header.addEventListener("click", () => {
+        const columnIndex = parseInt(header.dataset.column, 10);
+        sortTable(columnIndex);
+    });
+});
+
+searchInput.addEventListener("keyup", filterTable);
+statusFilter.addEventListener("change", filterTable);
+</script>
+
+</body>
+</html>

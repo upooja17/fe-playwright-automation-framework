@@ -1,0 +1,13 @@
+Device Log for DVC-1234
+======================
+
+Device ID: DVC-1234
+Device Name: Thermostat Sensor
+Status: Active
+
+Log Entries:
+- 2026-02-10 10:23:54: Temperature reading: 22.5°C
+- 2026-02-10 09:15:32: System check passed
+- 2026-02-10 08:00:00: Daily maintenance completed
+
+End of log.

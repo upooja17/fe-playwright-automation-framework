@@ -1,0 +1,35 @@
+{
+  "name": "assignment-ui-automation",
+  "version": "1.0.0",
+  "description": "UI Automation Assignment - SmartEnergy Portal Testing",
+  "main": "index.js",
+  "scripts": {
+    "pretest": "npx ts-node tests/helper/init.ts",
+    "test": "cucumber-js -c config/cucumber.json || true",
+    "test:assignment": "npm test",
+    "test:assignment:failed": "cucumber-js -c config/cucumber.json -p rerun @rerun.txt",
+    "test:failed": "cucumber-js -c config/cucumber.json -p rerun @rerun.txt",
+    "posttest": "npx ts-node tests/helper/report.ts",
+    "postinstall": "npx playwright install",
+    "prettier": "npx prettier --write .",
+    "lint:check": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^9.6.0",
+    "@playwright/test": "^1.43.1",
+    "@typescript-eslint/eslint-plugin": "^6.4.1",
+    "@typescript-eslint/parser": "^6.4.1",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-react": "^7.33.2",
+    "fs-extra": "^11.2.0",
+    "multiple-cucumber-html-reporter": "^3.5.0",
+    "prettier": "3.0.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
